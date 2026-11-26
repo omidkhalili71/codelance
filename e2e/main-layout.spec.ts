@@ -1,0 +1,62 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("main layout", () => {
+  test("header pill is 54px tall with 8px padding and pill ends", async ({ page }) => {
+    await page.goto("/");
+
+    const pill = page.getByRole("banner").locator("> div");
+
+    await expect(pill).toHaveCSS("height", "54px");
+    await expect(pill).toHaveCSS("padding", "8px");
+    expect(await pill.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius))).toBeGreaterThanOrEqual(27);
+    // The header must take its color from the design token, not a literal.
+    const headerSurface = await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.style.color = "var(--header-surface)";
+      document.body.append(probe);
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    });
+    await expect(pill).toHaveCSS("background-color", headerSurface);
+  });
+
+  test("header sits 16px below the top and the body uses the background token", async ({ page }) => {
+    await page.goto("/");
+
+    const box = await page.getByRole("banner").locator("> div").boundingBox();
+    expect(box?.y).toBe(16);
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(17, 17, 20)");
+  });
+
+  test("logo renders at the inline start of the pill", async ({ page }) => {
+    await page.goto("/");
+
+    const logo = page.getByRole("img", { name: "Codelance" });
+    await expect(logo).toBeVisible();
+
+    const logoBox = await logo.boundingBox();
+    const pillBox = await page.getByRole("banner").locator("> div").boundingBox();
+    expect(logoBox?.height).toBeCloseTo(38, 0);
+    expect(logoBox?.x).toBeCloseTo(pillBox!.x + 8, 0);
+  });
+});
+
+test.describe("shell width", () => {
+  test.use({ viewport: { width: 1600, height: 900 } });
+
+  test("caps header and main at 1440px, centered", async ({ page }) => {
+    await page.goto("/");
+
+    const pill = page.getByRole("banner").locator("> div");
+    await expect(pill).toHaveCSS("max-width", "1440px");
+    const pillBox = await pill.boundingBox();
+    expect(pillBox?.width).toBe(1440);
+    expect(pillBox?.x).toBe(80);
+
+    const main = page.getByRole("main").locator("> div");
+    await expect(main).toHaveCSS("max-width", "1440px");
+    const mainBox = await main.boundingBox();
+    expect(mainBox?.width).toBe(1440);
+  });
+});

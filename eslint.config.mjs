@@ -15,6 +15,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated output that must not be linted:
+    "storybook-static/**",
+    "coverage/**",
+    "test-results/**",
+    "playwright-report/**",
   ]),
   ...storybook.configs["flat/recommended"]
 ]);
