@@ -43,6 +43,33 @@ test.describe("main layout", () => {
   });
 });
 
+test.describe("mobile shell", () => {
+  test("keeps an 8px gutter from both screen edges", async ({ page }) => {
+    await page.goto("/fa");
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    const gutters = await page.evaluate(() => {
+      const shell = document.querySelector("main > div");
+      const card = document.querySelector("#projects article");
+      if (!shell || !card) {
+        throw new Error("shell or card not found");
+      }
+      const { paddingLeft, paddingRight } = getComputedStyle(shell);
+      return {
+        cardLeft: card.getBoundingClientRect().left,
+        cardRight: window.innerWidth - card.getBoundingClientRect().right,
+        paddingLeft,
+        paddingRight,
+      };
+    });
+
+    expect(gutters.paddingLeft).toBe("8px");
+    expect(gutters.paddingRight).toBe("8px");
+    expect(gutters.cardLeft).toBe(8);
+    expect(gutters.cardRight).toBe(8);
+  });
+});
+
 test.describe("shell width", () => {
   test.use({ viewport: { width: 1600, height: 900 } });
 
