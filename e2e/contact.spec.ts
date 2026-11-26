@@ -61,7 +61,7 @@ test.describe("contact", () => {
 
     for (const [label, href] of [
       ["GitHub", "https://github.com/omidkhalili71"],
-      ["LinkedIn", "https://www.linkedin.com/in/omidkhalili71"],
+      ["LinkedIn", "https://www.linkedin.com/in/omid-khalili-a414692b2"],
     ] as const) {
       const link = page.getByRole("link", { name: label });
       await expect(link).toHaveAttribute("href", href);
