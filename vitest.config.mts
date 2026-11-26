@@ -25,6 +25,7 @@ export default defineConfig({
           // Needed for Testing Library DOM auto-cleanup between tests.
           globals: true,
           include: ["app/**/*.test.{ts,tsx}"],
+          setupFiles: ["test/unit-setup.ts"],
         },
       },
       {

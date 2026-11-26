@@ -11,11 +11,14 @@ test.describe("contact", () => {
     await page.getByRole("link", { name: "Request a Project" }).click();
 
     await expect.poll(() => page.url()).toContain("#contact");
-    const box = await page.locator("#contact").boundingBox();
+    // The glide to the anchor takes a moment, so the landing spot is polled.
     const viewport = page.viewportSize()!;
+    await expect
+      .poll(async () => (await page.locator("#contact").boundingBox())!.y)
+      .toBeLessThan(viewport.height / 2);
+    const box = await page.locator("#contact").boundingBox();
     // The last section cannot scroll to the very top: there is nothing below it.
     expect(box!.y).toBeGreaterThanOrEqual(0);
-    expect(box!.y).toBeLessThan(viewport.height / 2);
     await expect(
       page.getByRole("heading", { level: 2, name: "Let's build your project" }),
     ).toBeVisible();

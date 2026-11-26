@@ -46,9 +46,12 @@ test.describe("projects", () => {
     await page.getByRole("link", { name: "View Portfolio" }).click();
 
     await expect.poll(() => page.url()).toContain("#projects");
+    // The glide to the anchor takes a moment, so the landing spot is polled.
+    await expect
+      .poll(async () => (await page.locator("#projects").boundingBox())!.y)
+      .toBeLessThan(200);
     const box = await page.locator("#projects").boundingBox();
     expect(box!.y).toBeGreaterThanOrEqual(-1);
-    expect(box!.y).toBeLessThan(200);
   });
 
   test("lifts the card and paints its border with the accent on hover", async ({

@@ -21,8 +21,9 @@ describe("SiteHeader", () => {
     const switcher = screen.getByRole("button", { name: /Language/ });
 
     expect(pill.className).toContain("rounded-full");
-    expect(pill.children).toHaveLength(2);
+    expect(pill.children).toHaveLength(3);
     expect(pill.firstElementChild).toBe(logo);
+    expect(pill.children[1]).toBe(screen.getByRole("navigation"));
     expect(pill.lastElementChild?.contains(switcher)).toBe(true);
   });
 });

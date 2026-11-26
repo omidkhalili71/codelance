@@ -4,7 +4,18 @@
     "description": "کدلنس — توسعه‌دهنده فرانت‌اند"
   },
   "header": {
-    "language": "زبان"
+    "language": "زبان",
+    "navigation": "فهرست بخش‌ها",
+    "menu": {
+      "close": "بستن فهرست",
+      "open": "باز کردن فهرست"
+    },
+    "nav": {
+      "contact": "تماس",
+      "process": "مسیر کار",
+      "projects": "پروژه‌ها",
+      "services": "سرویس‌ها"
+    }
   },
   "hero": {
     "title": "رابط تمیز، تحویل سریع",

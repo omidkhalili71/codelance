@@ -4,7 +4,18 @@
     "description": "Codelance — front-end developer"
   },
   "header": {
-    "language": "Language"
+    "language": "Language",
+    "navigation": "Section navigation",
+    "menu": {
+      "close": "Close menu",
+      "open": "Open menu"
+    },
+    "nav": {
+      "contact": "Contact",
+      "process": "Process",
+      "projects": "Projects",
+      "services": "Services"
+    }
   },
   "hero": {
     "title": "Clean interfaces, shipped fast",
