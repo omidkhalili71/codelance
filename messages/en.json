@@ -5,5 +5,11 @@
   },
   "header": {
     "language": "Language"
+  },
+  "hero": {
+    "title": "Clean interfaces, shipped fast",
+    "subtitle": "I am a front-end developer building accessible, performant web products with Next.js, TypeScript and Tailwind.",
+    "portfolioCta": "View Portfolio",
+    "projectCta": "Request a Project"
   }
 }

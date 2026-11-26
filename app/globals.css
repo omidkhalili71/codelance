@@ -7,6 +7,24 @@
   --surface-hover: rgba(255, 255, 255, 0.06);
   --hairline: rgba(255, 255, 255, 0.1);
   --shell-max-width: 1440px;
+
+  /* Accent is the purple of the Codelance mark. */
+  --accent: #7f77dd;
+  --accent-strong: #938ce6;
+  --accent-soft: rgba(127, 119, 221, 0.32);
+
+  --headline: #ffffff;
+  --muted: rgba(231, 232, 237, 0.62);
+
+  --code-surface: #0c0c0f;
+  --code-comment: rgba(231, 232, 237, 0.42);
+  --code-keyword: #a49cf0;
+  --code-string: #8fd6a4;
+  --code-function: #7fb3ff;
+  --code-number: #e3b26b;
+  --dot-close: #ff5f57;
+  --dot-minimize: #febc2e;
+  --dot-maximize: #28c840;
 }
 
 @theme inline {
@@ -15,9 +33,30 @@
   --color-header-surface: var(--header-surface);
   --color-surface-hover: var(--surface-hover);
   --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-headline: var(--headline);
+  --color-muted: var(--muted);
+  --color-code-surface: var(--code-surface);
+  --color-code-comment: var(--code-comment);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-string: var(--code-string);
+  --color-code-function: var(--code-function);
+  --color-code-number: var(--code-number);
+  --color-dot-close: var(--dot-close);
+  --color-dot-minimize: var(--dot-minimize);
+  --color-dot-maximize: var(--dot-maximize);
   --container-shell: var(--shell-max-width);
   /* Defined by next/font/local on <html>, and only for the fa locale. */
   --font-sans: var(--font-yekan, ui-sans-serif, system-ui, sans-serif);
+  --animate-caret-blink: caret-blink 1.1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 body {

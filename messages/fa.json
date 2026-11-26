@@ -5,5 +5,11 @@
   },
   "header": {
     "language": "زبان"
+  },
+  "hero": {
+    "title": "رابط تمیز، تحویل سریع",
+    "subtitle": "توسعه‌دهنده‌ی فرانت‌اند هستم؛ وب‌اپلیکیشن‌های دسترس‌پذیر و سریع با Next.js، TypeScript و Tailwind می‌سازم.",
+    "portfolioCta": "نمونه‌کارها",
+    "projectCta": "درخواست پروژه"
   }
 }
