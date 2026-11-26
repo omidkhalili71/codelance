@@ -37,5 +37,25 @@
       "summary": "Documented sixty accessible components in Storybook so three product teams stopped rebuilding the same button.",
       "alt": "Component specimen sheet with buttons, inputs, toggles and a colour palette strip."
     }
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "Four ways I help a team get the front end out the door.",
+    "websites": {
+      "title": "Websites and landing pages",
+      "description": "Fast Next.js sites taken from a blank repo to production, with the SEO and analytics basics already wired in."
+    },
+    "designToCode": {
+      "title": "Design to code",
+      "description": "Figma files turned into pixel-accurate, component-driven UI your team can keep extending without a rewrite."
+    },
+    "performance": {
+      "title": "Performance and accessibility",
+      "description": "Audits that cut load time and close keyboard and screen-reader gaps, measured against Core Web Vitals."
+    },
+    "bilingual": {
+      "title": "Bilingual RTL/LTR",
+      "description": "Persian and English shipped from one codebase, with mirroring, fonts and numerals handled from day one."
+    }
   }
 }

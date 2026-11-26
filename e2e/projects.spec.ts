@@ -122,7 +122,9 @@ test.describe("projects", () => {
     await page.goto("/fa");
 
     await expect(cards(page)).toHaveCount(4);
-    await expect(page.getByRole("heading", { level: 2 })).toHaveText("گزیده‌ی پروژه‌ها");
+    await expect(
+      page.locator("#projects").getByRole("heading", { level: 2 }),
+    ).toHaveText("گزیده‌ی پروژه‌ها");
     await expect(cards(page).first().getByText("Next.js")).toBeVisible();
     await expect(cards(page).first().getByText("Stripe")).toBeVisible();
     await expect(
