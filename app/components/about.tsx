@@ -1,8 +1,6 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-import photo from "../assets/about/omid.png";
-import { GithubIcon, LinkedinIcon } from "../ui-kit/icons";
+import { GithubIcon, LinkedinIcon, PortraitIcon } from "../ui-kit/icons";
 import { aboutStack } from "./about-data";
 import { contact } from "./contact-data";
 
@@ -23,14 +21,8 @@ export function About() {
       </header>
 
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-14">
-        <div className="relative aspect-4/5 w-full max-w-80 overflow-hidden rounded-3xl border border-hairline shadow-[0_24px_60px_-32px_var(--accent-soft)] lg:max-w-none">
-          <Image
-            alt={t("photoAlt")}
-            className="object-cover"
-            fill
-            sizes="(min-width: 1024px) 340px, 80vw"
-            src={photo}
-          />
+        <div className="flex aspect-4/5 w-full max-w-80 items-center justify-center rounded-3xl border border-hairline bg-header-surface shadow-[0_24px_60px_-32px_var(--accent-soft)] lg:max-w-none">
+          <PortraitIcon className="size-20 text-accent" />
         </div>
 
         <div className="flex flex-col gap-6">

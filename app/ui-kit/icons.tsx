@@ -76,3 +76,30 @@ export function LinkedinIcon({ className }: IconProps) {
     </Svg>
   );
 }
+
+export function WhatsappIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M21 11.5A8.5 8.5 0 0 1 8.4 18.8L3.5 20.5l1.7-4.8A8.5 8.5 0 1 1 21 11.5z" />
+      <path d="M8.8 8.5c-.5 3 2.2 6.2 5.3 6.6.9.1 1.6-.4 1.7-1.3v-.4c0-.5-.4-.9-.9-1l-1.2-.3c-.4-.1-.8.1-1 .5l-.2.4a5.2 5.2 0 0 1-2-2l.4-.2c.4-.2.6-.6.5-1l-.3-1.2c-.1-.5-.5-.9-1-.8h-.4c-.6.1-1 .8-.9 1.7z" />
+    </Svg>
+  );
+}
+
+export function TelegramIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <path d="M21.5 4.2 3 11.3c-.7.3-.7 1.2.1 1.4l4.5 1.5 1.7 5c.2.7 1.1.8 1.5.2l2.4-3.1 4.5 3.3c.6.4 1.4 0 1.5-.7z" />
+      <path d="M7.6 14.2 18.6 6.6" />
+    </Svg>
+  );
+}
+
+export function PortraitIcon({ className }: IconProps) {
+  return (
+    <Svg className={className}>
+      <circle cx={12} cy={9} r={3.5} />
+      <path d="M5 20c1.2-3.2 3.8-4.8 7-4.8s5.8 1.6 7 4.8" />
+    </Svg>
+  );
+}

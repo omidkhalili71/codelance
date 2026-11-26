@@ -1,9 +1,13 @@
 import { expect, test } from "@playwright/test";
 
+const portrait = (page: import("@playwright/test").Page) =>
+  page.locator('#about .aspect-4\\/5');
+
 async function boxes(page: import("@playwright/test").Page) {
-  const photo = await page.locator("#about img").boundingBox();
-  const prose = await page.locator("#about p").first().boundingBox();
-  return { photo: photo!, prose: prose! };
+  return {
+    photo: (await portrait(page).boundingBox())!,
+    prose: (await page.locator("#about p").first().boundingBox())!,
+  };
 }
 
 test.describe("about", () => {
@@ -47,23 +51,23 @@ test.describe("about", () => {
     expect(prose.x + prose.width).toBeLessThanOrEqual(photo.x + 1);
   });
 
-  test("keeps the portrait in a four-to-five frame and covers it", async ({ page }) => {
+  test("holds a four-to-five placeholder card instead of a photo", async ({ page }) => {
     await page.goto("/en");
 
-    const photo = page.locator("#about img");
-    const box = (await photo.boundingBox())!;
+    const box = (await portrait(page).boundingBox())!;
     expect(box.width / box.height).toBeCloseTo(0.8, 2);
+    await expect(page.locator("#about img")).toHaveCount(0);
 
-    await expect(photo).toHaveCSS("object-fit", "cover");
-    await photo.scrollIntoViewIfNeeded();
-    await expect
-      .poll(async () =>
-        photo.evaluate((el) => {
-          const image = el as HTMLImageElement;
-          return image.complete && image.naturalWidth > 0;
-        }),
-      )
-      .toBe(true);
+    const accent = await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.style.color = "var(--accent)";
+      document.body.append(probe);
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    });
+
+    await expect(portrait(page).locator("svg")).toHaveCSS("color", accent);
   });
 
   test("paints the stack badges with the accent", async ({ page }) => {

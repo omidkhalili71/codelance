@@ -29,6 +29,22 @@ test.describe("main layout", () => {
     await expect(page.locator("body")).toHaveCSS("background-color", "rgb(17, 17, 20)");
   });
 
+  test("stays pinned with a blurred backdrop while the page scrolls", async ({ page }) => {
+    await page.goto("/en");
+
+    const header = page.getByRole("banner");
+    await expect(header).toHaveCSS("position", "sticky");
+    await expect(header).toHaveCSS("backdrop-filter", /blur/);
+
+    await page.evaluate(() => document.querySelector("#contact")?.scrollIntoView());
+    const box = await header.boundingBox();
+    expect(box?.y).toBe(0);
+
+    // scroll-margin-top keeps the heading clear of the pinned header.
+    const heading = await page.locator("#contact h2").boundingBox();
+    expect(heading?.y).toBeGreaterThan(box!.height);
+  });
+
   test("logo renders at the inline start of the pill", async ({ page }) => {
     await page.goto("/en");
 

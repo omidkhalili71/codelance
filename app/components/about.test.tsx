@@ -35,12 +35,13 @@ describe("About", () => {
     }
   });
 
-  it("paints the portrait with an alt that says who it is", () => {
-    renderAbout("en");
+  it("holds a placeholder portrait card until the real photo arrives", () => {
+    const { container } = renderAbout("en");
 
-    const photo = screen.getByRole("img", { name: enMessages.about.photoAlt });
-    expect(photo.getAttribute("alt")).toBe(enMessages.about.photoAlt);
-    expect(photo.closest("div")?.className).toContain("aspect-4/5");
+    const frame = container.querySelector(".aspect-4\\/5");
+    expect(frame).toBeTruthy();
+    expect(frame?.querySelector("svg")).toBeTruthy();
+    expect(container.querySelector("img")).toBeNull();
   });
 
   it("lists the stack under a translated heading", () => {

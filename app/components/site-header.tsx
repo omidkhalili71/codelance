@@ -4,7 +4,7 @@ import { Logo } from "../ui-kit/logo";
 
 export function SiteHeader() {
   return (
-    <header className="w-full pt-4">
+    <header className="sticky top-0 z-30 w-full bg-background/70 pt-4 backdrop-blur-md">
       <Container className="flex h-13.5 items-center justify-between rounded-full bg-header-surface p-2">
         <Logo />
         <LocaleSwitcher />

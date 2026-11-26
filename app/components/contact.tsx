@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { GithubIcon, LinkedinIcon } from "../ui-kit/icons";
+import { LinkedinIcon, TelegramIcon, WhatsappIcon } from "../ui-kit/icons";
 import { contact } from "./contact-data";
 import { ContactForm } from "./contact-form";
 
@@ -8,8 +8,9 @@ export function Contact() {
   const t = useTranslations("contact");
 
   const profiles = [
-    { href: contact.github, icon: GithubIcon, label: "GitHub" },
     { href: contact.linkedin, icon: LinkedinIcon, label: "LinkedIn" },
+    { href: contact.whatsapp, icon: WhatsappIcon, label: "WhatsApp" },
+    { href: contact.telegram, icon: TelegramIcon, label: "Telegram" },
   ];
 
   const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(

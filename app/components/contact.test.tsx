@@ -38,8 +38,9 @@ describe("Contact", () => {
     renderContact("en");
 
     const profiles = [
-      ["GitHub", contact.github],
       ["LinkedIn", contact.linkedin],
+      ["WhatsApp", contact.whatsapp],
+      ["Telegram", contact.telegram],
     ] as const;
 
     for (const [label, href] of profiles) {
@@ -49,6 +50,8 @@ describe("Contact", () => {
       expect(link.getAttribute("rel")).toBe("noreferrer noopener");
       expect(link.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
     }
+
+    expect(screen.queryByRole("link", { name: "GitHub" })).toBeNull();
   });
 
   it("translates the form and the fallback link for Persian", () => {
