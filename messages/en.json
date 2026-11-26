@@ -11,5 +11,31 @@
     "subtitle": "I am a front-end developer building accessible, performant web products with Next.js, TypeScript and Tailwind.",
     "portfolioCta": "View Portfolio",
     "projectCta": "Request a Project"
+  },
+  "projects": {
+    "title": "Selected projects",
+    "subtitle": "A few recent builds. Each one started with a problem worth fixing.",
+    "liveLink": "Live",
+    "sourceLink": "Source",
+    "storefront": {
+      "title": "Rasta Storefront",
+      "summary": "A headless rebuild of a slow theme cut mobile LCP to 2.1s and lifted checkout completion by 18%.",
+      "alt": "Storefront product grid with six items and purple add-to-cart buttons."
+    },
+    "dashboard": {
+      "title": "Sahand Logistics Dashboard",
+      "summary": "Replaced a weekly spreadsheet ritual with a real-time dashboard that renders forty thousand shipment rows without dropping frames.",
+      "alt": "Analytics dashboard with four stat cards, a line chart and a dense data table."
+    },
+    "booking": {
+      "title": "Anar Hotel Booking",
+      "summary": "Turned phone-only reservations into a self-service flow, with bilingual copy and a calendar that behaves in RTL.",
+      "alt": "Booking flow with a step indicator, a month calendar and a room summary panel."
+    },
+    "designSystem": {
+      "title": "Ziloo Design System",
+      "summary": "Documented sixty accessible components in Storybook so three product teams stopped rebuilding the same button.",
+      "alt": "Component specimen sheet with buttons, inputs, toggles and a colour palette strip."
+    }
   }
 }
