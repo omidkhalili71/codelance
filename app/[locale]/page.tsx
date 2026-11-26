@@ -1,6 +1,7 @@
 import { setRequestLocale } from "next-intl/server";
 
 import { Hero } from "../components/hero";
+import { Process } from "../components/process";
 import { Projects } from "../components/projects";
 import { Services } from "../components/services";
 
@@ -13,6 +14,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Hero />
       <Projects />
       <Services />
+      <Process />
     </>
   );
 }

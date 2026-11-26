@@ -57,5 +57,25 @@
       "title": "Bilingual RTL/LTR",
       "description": "Persian and English shipped from one codebase, with mirroring, fonts and numerals handled from day one."
     }
+  },
+  "process": {
+    "title": "How the work runs",
+    "subtitle": "Four steps, so you always know what happens next.",
+    "discovery": {
+      "title": "Discovery",
+      "description": "We talk through the goal, the users and the constraints before anyone opens an editor."
+    },
+    "planning": {
+      "title": "Planning",
+      "description": "You get a written scope with milestones, so the price and the dates are settled before the build starts."
+    },
+    "development": {
+      "title": "Development",
+      "description": "I build in small increments, each one previewable on its own branch."
+    },
+    "delivery": {
+      "title": "Delivery and support",
+      "description": "The site ships with documentation, and fixes inside the support window are on me."
+    }
   }
 }
