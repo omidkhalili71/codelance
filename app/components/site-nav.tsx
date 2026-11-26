@@ -13,7 +13,7 @@ import { cn } from "../ui-kit/cn";
 import { CloseIcon, MenuIcon } from "../ui-kit/icons";
 import { navSections } from "./nav-data";
 
-export function SiteNav() {
+export function SiteNav({ className }: { className?: string }) {
   const t = useTranslations("header");
   const [isOpen, setIsOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -78,7 +78,7 @@ export function SiteNav() {
     <nav
       ref={rootRef}
       aria-label={t("navigation")}
-      className="flex items-center"
+      className={cn("flex items-center", className)}
       onKeyDown={handleKeyDown}
     >
       <ul className="hidden items-center gap-1 md:flex">{links}</ul>

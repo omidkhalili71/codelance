@@ -119,6 +119,35 @@ test.describe("header navigation", () => {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   });
 
+  test("keeps the menu button at the inline end on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    for (const locale of ["en", "fa"]) {
+      await page.goto(`/${locale}`);
+
+      const menu = await page
+        .getByRole("button", { name: locale === "en" ? "Open menu" : "باز کردن فهرست" })
+        .boundingBox();
+      const language = await page
+        .getByRole("button", { name: locale === "en" ? /^Language/ : /^زبان/ })
+        .boundingBox();
+      const pill = await page.getByRole("banner").locator("> div").boundingBox();
+
+      expect(menu).toBeTruthy();
+      expect(language).toBeTruthy();
+
+      // Rightmost control in English, leftmost in Persian, and never stranded
+      // in the middle of the pill.
+      if (locale === "en") {
+        expect(menu!.x).toBeGreaterThan(language!.x + language!.width);
+        expect(pill!.x + pill!.width - (menu!.x + menu!.width)).toBeLessThanOrEqual(24);
+      } else {
+        expect(menu!.x + menu!.width).toBeLessThan(language!.x);
+        expect(menu!.x - pill!.x).toBeLessThanOrEqual(24);
+      }
+    }
+  });
+
   test("names the menu in Persian", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/fa");
