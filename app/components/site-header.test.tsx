@@ -18,7 +18,7 @@ describe("SiteHeader", () => {
     const header = screen.getByRole("banner");
     const pill = header.children[0];
     const logo = screen.getByRole("img", { name: "Codelance" });
-    const switcher = screen.getByRole("button", { name: "Language" });
+    const switcher = screen.getByRole("button", { name: /Language/ });
 
     expect(pill.className).toContain("rounded-full");
     expect(pill.children).toHaveLength(2);

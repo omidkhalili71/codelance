@@ -39,8 +39,9 @@ test.describe("language switcher", () => {
   test("switches locale while staying on the same page", async ({ page }) => {
     await page.goto("/en");
 
-    const englishButton = page.getByRole("button", { name: "Language" });
+    const englishButton = page.getByRole("button", { name: /Language/ });
     await expect(englishButton).toHaveCount(1);
+    await expect(englishButton).toContainText("en");
     await englishButton.click();
 
     const options = page.getByRole("menuitem");
@@ -54,8 +55,9 @@ test.describe("language switcher", () => {
     await expect(page).toHaveURL(/\/fa$/);
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     // The Persian option is the active one now, under the Persian label.
-    const persianButton = page.getByRole("button", { name: "زبان" });
+    const persianButton = page.getByRole("button", { name: /زبان/ });
     await expect(persianButton).toHaveCount(1);
+    await expect(persianButton).toContainText("fa");
     await persianButton.click();
     await expect(page.getByRole("menuitem", { name: "fa" })).toHaveAttribute(
       "aria-current",
@@ -66,7 +68,7 @@ test.describe("language switcher", () => {
   test("is keyboard operable", async ({ page }) => {
     await page.goto("/en");
 
-    const button = page.getByRole("button", { name: "Language" });
+    const button = page.getByRole("button", { name: /Language/ });
     await expect(button).toHaveAttribute("aria-expanded", "false");
     await button.click();
     await expect(button).toHaveAttribute("aria-expanded", "true");
@@ -88,7 +90,7 @@ test.describe("language switcher", () => {
   test("labels and closes in Persian", async ({ page }) => {
     await page.goto("/fa");
 
-    const button = page.getByRole("button", { name: "زبان" });
+    const button = page.getByRole("button", { name: /زبان/ });
     await button.click();
     await expect(page.getByRole("menuitem")).toHaveCount(2);
 

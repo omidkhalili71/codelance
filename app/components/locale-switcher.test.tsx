@@ -20,7 +20,8 @@ function renderSwitcher(locale: "en" | "fa" = "en") {
 
 function getButton(locale: "en" | "fa" = "en") {
   renderSwitcher(locale);
-  return screen.getByRole("button", { name: messages[locale].header.language });
+  // The accessible name is the translated label plus the visible locale code.
+  return screen.getByRole("button", { name: new RegExp(`^${messages[locale].header.language}`) });
 }
 
 describe("LocaleSwitcher", () => {
@@ -28,12 +29,17 @@ describe("LocaleSwitcher", () => {
     vi.clearAllMocks();
   });
 
-  it("starts collapsed", () => {
+  it("starts collapsed and shows the selected locale", () => {
     const button = getButton();
 
+    expect(button.textContent).toContain("en");
     expect(button.getAttribute("aria-expanded")).toBe("false");
     expect(button.getAttribute("aria-haspopup")).toBe("menu");
     expect(screen.queryAllByRole("menuitem")).toHaveLength(0);
+  });
+
+  it("shows the selected locale in Persian", () => {
+    expect(getButton("fa").textContent).toContain("fa");
   });
 
   it("lists both locales and highlights the active one", () => {

@@ -97,15 +97,16 @@ export function LocaleSwitcher({ className }: LocaleSwitcherProps) {
       <button
         ref={buttonRef}
         type="button"
-        aria-label={t("language")}
         aria-haspopup="menu"
         aria-expanded={isOpen}
         aria-controls="locale-menu"
         onClick={() => setIsOpen((open) => !open)}
         onKeyDown={handleButtonKeyDown}
-        className="flex size-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        className="flex h-9 items-center gap-2 rounded-full px-2.5 text-sm text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
       >
+        <span className="sr-only">{t("language")}</span>
         <GlobeIcon />
+        <span>{locale}</span>
       </button>
 
       {isOpen ? (
@@ -114,7 +115,7 @@ export function LocaleSwitcher({ className }: LocaleSwitcherProps) {
           role="menu"
           aria-label={t("language")}
           onKeyDown={handleMenuKeyDown}
-          className="absolute end-0 top-[calc(100%+6px)] z-50 min-w-32 rounded-2xl border border-hairline bg-background p-2"
+          className="absolute end-0 top-[calc(100%+6px)] z-50 flex min-w-32 flex-col gap-1 rounded-2xl border border-hairline bg-background p-2"
         >
           {routing.locales.map((code, index) => {
             const isActive = index === activeIndex;
