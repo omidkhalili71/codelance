@@ -37,8 +37,9 @@ test.describe("main layout", () => {
 
     const logoBox = await logo.boundingBox();
     const pillBox = await page.getByRole("banner").locator("> div").boundingBox();
-    expect(logoBox?.height).toBeCloseTo(38, 0);
-    expect(logoBox?.x).toBeCloseTo(pillBox!.x + 8, 0);
+    expect(logoBox?.height).toBeCloseTo(28, 0);
+    // 8px pill padding + 16px inline-start margin on the logo.
+    expect(logoBox?.x).toBeCloseTo(pillBox!.x + 24, 0);
   });
 });
 
