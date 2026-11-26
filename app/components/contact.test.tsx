@@ -17,15 +17,16 @@ function renderContact(locale: "en" | "fa") {
 }
 
 describe("Contact", () => {
-  it("asks for the brief and opens a prefilled mail", () => {
+  it("asks for the brief and keeps a direct address as the way out", () => {
     renderContact("en");
 
     expect(
       screen.getByRole("heading", { level: 2, name: enMessages.contact.title }),
     ).toBeTruthy();
     expect(screen.getByText(enMessages.contact.summary)).toBeTruthy();
+    expect(screen.getByRole("form", { name: enMessages.contact.form.formLabel })).toBeTruthy();
 
-    const mail = screen.getByRole("link", { name: enMessages.contact.emailCta });
+    const mail = screen.getByRole("link", { name: enMessages.contact.emailFallback });
     expect(mail.getAttribute("href")).toBe(
       `mailto:${contact.email}?subject=${encodeURIComponent(
         enMessages.contact.emailSubject,
@@ -50,15 +51,16 @@ describe("Contact", () => {
     }
   });
 
-  it("translates the call to action and the subject for Persian", () => {
+  it("translates the form and the fallback link for Persian", () => {
     renderContact("fa");
 
     expect(
       screen.getByRole("heading", { level: 2, name: faMessages.contact.title }),
     ).toBeTruthy();
-    expect(screen.getByText(faMessages.contact.summary)).toBeTruthy();
+    expect(screen.getByRole("form", { name: faMessages.contact.form.formLabel })).toBeTruthy();
+    expect(screen.getByLabelText(faMessages.contact.form.messageLabel)).toBeTruthy();
 
-    const mail = screen.getByRole("link", { name: faMessages.contact.emailCta });
+    const mail = screen.getByRole("link", { name: faMessages.contact.emailFallback });
     expect(mail.getAttribute("href")).toContain(
       encodeURIComponent(faMessages.contact.emailSubject),
     );

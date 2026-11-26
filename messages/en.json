@@ -81,7 +81,30 @@
   "contact": {
     "title": "Let's build your project",
     "summary": "Put the goal, your timeline and a rough budget in the first message — I answer within one business day.",
-    "emailCta": "Start a project",
-    "emailSubject": "New project enquiry"
+    "emailFallback": "Or email me directly",
+    "emailSubject": "New project enquiry",
+    "form": {
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "errors": {
+        "invalidEmail": "That email address doesn't look right",
+        "required": "Please fill this in",
+        "tooLong": "Please keep it under {count} characters",
+        "tooShort": "Please write at least {count} characters"
+      },
+      "failed": "Something went wrong while sending. Please try the email link below.",
+      "formLabel": "Project request form",
+      "limited": "That is a lot of messages at once — please try again in a few minutes.",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Goal, timeline and a rough budget",
+      "misconfigured": "Email delivery is not set up yet — please use the link below.",
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "What is the project about?",
+      "success": "Thanks — your message is on its way. I answer within one business day."
+    }
   }
 }

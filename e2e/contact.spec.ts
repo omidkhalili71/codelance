@@ -21,18 +21,18 @@ test.describe("contact", () => {
     ).toBeVisible();
   });
 
-  test("opens a mail with the project subject", async ({ page }) => {
+  test("opens a mail with the project subject as the fallback", async ({ page }) => {
     await page.goto("/en");
 
     await expect(
-      page.getByRole("link", { name: "Start a project" }),
+      page.getByRole("link", { name: "Or email me directly" }),
     ).toHaveAttribute(
       "href",
       "mailto:omidkhalili7120@gmail.com?subject=New%20project%20enquiry",
     );
   });
 
-  test("centres the call to action and paints it with the accent", async ({
+  test("centres the headline and paints the send button with the accent", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -41,7 +41,8 @@ test.describe("contact", () => {
     const box = await card(page).boundingBox();
     const viewport = page.viewportSize()!;
     expect(box!.x).toBeCloseTo(viewport.width - (box!.x + box!.width), 0);
-    await expect(card(page)).toHaveCSS("text-align", "center");
+    await expect(card(page).locator("h2")).toHaveCSS("text-align", "center");
+    await expect(card(page).getByRole("form")).toHaveCSS("text-align", "start");
 
     const accent = await page.evaluate(() => {
       const probe = document.createElement("div");
@@ -52,7 +53,7 @@ test.describe("contact", () => {
       return color;
     });
     await expect(
-      page.getByRole("link", { name: "Start a project" }),
+      page.getByRole("button", { name: "Send message" }),
     ).toHaveCSS("background-color", accent);
   });
 
@@ -79,7 +80,8 @@ test.describe("contact", () => {
     await expect(
       page.getByText("حداکثر تا یک روز کاری جواب می‌دهم", { exact: false }),
     ).toBeVisible();
-    await expect(page.getByRole("link", { name: "شروع پروژه" })).toHaveAttribute(
+    await expect(page.getByRole("form")).toBeVisible();
+    await expect(page.getByRole("link", { name: "یا مستقیم ایمیل بزنید" })).toHaveAttribute(
       "href",
       expect.stringContaining(encodeURIComponent("درخواست پروژه‌ی جدید")),
     );

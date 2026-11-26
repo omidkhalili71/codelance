@@ -16,6 +16,9 @@
   --headline: #ffffff;
   --muted: rgba(231, 232, 237, 0.62);
 
+  /* Validation messages reuse the red of the editor window dot. */
+  --danger: var(--dot-close);
+
   /* Site-wide grid: faint everywhere, brighter only inside the pointer spotlight. */
   --grid-line: color-mix(in oklab, var(--accent) 7%, transparent);
   --grid-line-strong: color-mix(in oklab, var(--accent) 28%, transparent);
@@ -44,6 +47,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-headline: var(--headline);
   --color-muted: var(--muted);
+  --color-danger: var(--danger);
   --color-code-surface: var(--code-surface);
   --color-code-comment: var(--code-comment);
   --color-code-keyword: var(--code-keyword);
