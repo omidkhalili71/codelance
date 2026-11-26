@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { routing } from "../../i18n/routing";
+import { Background } from "../components/background";
 import { SiteHeader } from "../components/site-header";
 import { cn } from "../ui-kit/cn";
 import { Container } from "../ui-kit/container";
@@ -45,6 +46,7 @@ export default async function LocaleLayout({
       )}
     >
       <body className="flex min-h-full flex-col">
+        <Background />
         <NextIntlClientProvider>
           <SiteHeader />
           <main className="flex flex-1 flex-col">

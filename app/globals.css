@@ -16,6 +16,12 @@
   --headline: #ffffff;
   --muted: rgba(231, 232, 237, 0.62);
 
+  /* Site-wide grid: faint everywhere, brighter only inside the pointer spotlight. */
+  --grid-line: color-mix(in oklab, var(--accent) 7%, transparent);
+  --grid-line-strong: color-mix(in oklab, var(--accent) 28%, transparent);
+  --grid-size: 64px;
+  --spotlight-radius: 280px;
+
   --code-surface: #0c0c0f;
   --code-comment: rgba(231, 232, 237, 0.42);
   --code-keyword: #a49cf0;
@@ -62,4 +68,40 @@
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+@layer utilities {
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+  }
+
+  /* --x and --y are written by the pointer handler, never by React state. */
+  .grid-spotlight {
+    background-image:
+      linear-gradient(to right, var(--grid-line-strong) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line-strong) 1px, transparent 1px);
+    background-size: var(--grid-size) var(--grid-size);
+    -webkit-mask-image: radial-gradient(
+      var(--spotlight-radius) at var(--x, 50%) var(--y, 0%),
+      black,
+      transparent 70%
+    );
+    mask-image: radial-gradient(
+      var(--spotlight-radius) at var(--x, 50%) var(--y, 0%),
+      black,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 500ms;
+  }
+
+  /* No pointer to follow on touch screens, so the layer never appears there. */
+  @media (hover: none) {
+    .grid-spotlight {
+      display: none;
+    }
+  }
 }
