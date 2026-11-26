@@ -48,7 +48,7 @@ test.describe("hero", () => {
     ).toHaveCSS("background-color", accent);
   });
 
-  test("links the calls to action to the projects anchor and to email", async ({
+  test("links the calls to action to the projects and contact anchors", async ({
     page,
   }) => {
     await page.goto("/en");
@@ -59,7 +59,7 @@ test.describe("hero", () => {
     );
     await expect(page.getByRole("link", { name: "Request a Project" })).toHaveAttribute(
       "href",
-      "mailto:omidkhalili7120@gmail.com",
+      "#contact",
     );
   });
 

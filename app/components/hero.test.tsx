@@ -33,7 +33,7 @@ describe("Hero", () => {
       name: enMessages.hero.projectCta,
     });
     expect(portfolio.getAttribute("href")).toBe("#projects");
-    expect(request.getAttribute("href")).toBe("mailto:omidkhalili7120@gmail.com");
+    expect(request.getAttribute("href")).toBe("#contact");
   });
 
   it("translates the copy for Persian", () => {

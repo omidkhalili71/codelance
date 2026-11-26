@@ -3,9 +3,6 @@ import { useTranslations } from "next-intl";
 import { Button } from "../ui-kit/button";
 import { CodeCard } from "./code-card";
 
-// Replaced by a contact section anchor once that part of the page exists.
-const contactHref = "mailto:omidkhalili7120@gmail.com";
-
 export function Hero() {
   const t = useTranslations("hero");
 
@@ -20,7 +17,7 @@ export function Hero() {
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <Button href="#projects">{t("portfolioCta")}</Button>
-          <Button href={contactHref} variant="secondary">
+          <Button href="#contact" variant="secondary">
             {t("projectCta")}
           </Button>
         </div>

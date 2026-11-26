@@ -77,5 +77,11 @@
       "title": "Delivery and support",
       "description": "The site ships with documentation, and fixes inside the support window are on me."
     }
+  },
+  "contact": {
+    "title": "Let's build your project",
+    "summary": "Put the goal, your timeline and a rough budget in the first message — I answer within one business day.",
+    "emailCta": "Start a project",
+    "emailSubject": "New project enquiry"
   }
 }
