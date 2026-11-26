@@ -22,6 +22,8 @@ export default defineConfig({
         test: {
           name: "unit",
           environment: "jsdom",
+          // Needed for Testing Library DOM auto-cleanup between tests.
+          globals: true,
           include: ["app/**/*.test.{ts,tsx}"],
         },
       },

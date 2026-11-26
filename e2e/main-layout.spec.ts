@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.describe("main layout", () => {
   test("header pill is 54px tall with 8px padding and pill ends", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/en");
 
     const pill = page.getByRole("banner").locator("> div");
 
@@ -22,7 +22,7 @@ test.describe("main layout", () => {
   });
 
   test("header sits 16px below the top and the body uses the background token", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/en");
 
     const box = await page.getByRole("banner").locator("> div").boundingBox();
     expect(box?.y).toBe(16);
@@ -30,7 +30,7 @@ test.describe("main layout", () => {
   });
 
   test("logo renders at the inline start of the pill", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/en");
 
     const logo = page.getByRole("img", { name: "Codelance" });
     await expect(logo).toBeVisible();
@@ -47,7 +47,7 @@ test.describe("shell width", () => {
   test.use({ viewport: { width: 1600, height: 900 } });
 
   test("caps header and main at 1440px, centered", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/en");
 
     const pill = page.getByRole("banner").locator("> div");
     await expect(pill).toHaveCSS("max-width", "1440px");

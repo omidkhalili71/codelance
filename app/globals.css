@@ -4,6 +4,8 @@
   --background: #111114;
   --foreground: #e7e8ed;
   --header-surface: rgba(255, 255, 255, 0.08);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+  --hairline: rgba(255, 255, 255, 0.1);
   --shell-max-width: 1440px;
 }
 
@@ -11,7 +13,11 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-header-surface: var(--header-surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-hairline: var(--hairline);
   --container-shell: var(--shell-max-width);
+  /* Defined by next/font/local on <html>, and only for the fa locale. */
+  --font-sans: var(--font-yekan, ui-sans-serif, system-ui, sans-serif);
 }
 
 body {
