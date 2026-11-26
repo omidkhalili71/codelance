@@ -64,7 +64,7 @@ test.describe("contact", () => {
       ["GitHub", "https://github.com/omidkhalili71"],
       ["LinkedIn", "https://www.linkedin.com/in/omid-khalili-a414692b2"],
     ] as const) {
-      const link = page.getByRole("link", { name: label });
+      const link = page.locator("#contact").getByRole("link", { name: label });
       await expect(link).toHaveAttribute("href", href);
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", "noreferrer noopener");

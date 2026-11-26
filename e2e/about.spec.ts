@@ -1,0 +1,104 @@
+import { expect, test } from "@playwright/test";
+
+async function boxes(page: import("@playwright/test").Page) {
+  const photo = await page.locator("#about img").boundingBox();
+  const prose = await page.locator("#about p").first().boundingBox();
+  return { photo: photo!, prose: prose! };
+}
+
+test.describe("about", () => {
+  test("sits between the projects and the services", async ({ page }) => {
+    await page.goto("/en");
+
+    const projects = await page.locator("#projects").boundingBox();
+    const about = await page.locator("#about").boundingBox();
+    const services = await page.locator("#services").boundingBox();
+
+    expect(about!.y).toBeGreaterThan(projects!.y + projects!.height - 1);
+    expect(services!.y).toBeGreaterThan(about!.y + about!.height - 1);
+  });
+
+  test("puts the portrait beside the prose on desktop", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/en");
+
+    const { photo, prose } = await boxes(page);
+
+    expect(prose.y).toBeLessThan(photo.y + photo.height);
+    expect(photo.x + photo.width).toBeLessThanOrEqual(prose.x + 1);
+  });
+
+  test("stacks the portrait above the prose on mobile", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/en");
+
+    const { photo, prose } = await boxes(page);
+
+    expect(photo.y + photo.height).toBeLessThanOrEqual(prose.y + 1);
+    expect(prose.x).toBeGreaterThanOrEqual(photo.x - 1);
+  });
+
+  test("mirrors the columns for Persian", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/fa");
+
+    const { photo, prose } = await boxes(page);
+
+    expect(prose.x + prose.width).toBeLessThanOrEqual(photo.x + 1);
+  });
+
+  test("keeps the portrait in a four-to-five frame and covers it", async ({ page }) => {
+    await page.goto("/en");
+
+    const photo = page.locator("#about img");
+    const box = (await photo.boundingBox())!;
+    expect(box.width / box.height).toBeCloseTo(0.8, 2);
+
+    await expect(photo).toHaveCSS("object-fit", "cover");
+    await photo.scrollIntoViewIfNeeded();
+    await expect
+      .poll(async () =>
+        photo.evaluate((el) => {
+          const image = el as HTMLImageElement;
+          return image.complete && image.naturalWidth > 0;
+        }),
+      )
+      .toBe(true);
+  });
+
+  test("paints the stack badges with the accent", async ({ page }) => {
+    await page.goto("/en");
+
+    const soft = await page.evaluate(() => {
+      const probe = document.createElement("div");
+      probe.style.color = "var(--accent-soft)";
+      document.body.append(probe);
+      const { color } = getComputedStyle(probe);
+      probe.remove();
+      return color;
+    });
+
+    await expect(page.locator("#about li", { hasText: "Next.js" })).toHaveCSS(
+      "border-top-color",
+      soft,
+    );
+  });
+
+  test("keeps the tool names latin while the bio turns Persian", async ({ page }) => {
+    await page.goto("/fa");
+
+    await expect(page.getByRole("heading", { level: 2, name: /درباره/ })).toBeVisible();
+    await expect(page.locator("#about li", { hasText: "next-intl" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "About me" })).toHaveCount(0);
+  });
+
+  test("links out to the profiles from the bio", async ({ page }) => {
+    await page.goto("/en");
+
+    const github = page.locator("#about").getByRole("link", { name: "GitHub" });
+    await expect(github).toHaveAttribute("href", "https://github.com/omidkhalili71");
+    await expect(github).toHaveAttribute("target", "_blank");
+    await expect(github).toHaveAttribute("rel", "noreferrer noopener");
+    await expect(page.locator("#about").getByRole("link", { name: "LinkedIn" })).toBeVisible();
+  });
+});

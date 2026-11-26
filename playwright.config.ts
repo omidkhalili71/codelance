@@ -26,7 +26,9 @@ export default defineConfig({
       url: `http://127.0.0.1:${mailPort}/health`,
     },
     {
-      command: "npm run dev -- -p 3200",
+      // `next dev` allows a single instance per project, so the suite builds and
+      // serves the production bundle instead of fighting a dev server on 3000.
+      command: "npm run build && npx next start -p 3200",
       env: {
         // Nothing here may reach the real inbox: the endpoint is the local mock
         // and the recipient is a reserved address that accepts no mail.
@@ -36,7 +38,7 @@ export default defineConfig({
         RESEND_API_URL: `http://127.0.0.1:${mailPort}/emails`,
       },
       reuseExistingServer: false,
-      timeout: 120_000,
+      timeout: 300_000,
       url: "http://localhost:3200",
     },
   ],
