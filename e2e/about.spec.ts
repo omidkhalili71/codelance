@@ -11,15 +11,17 @@ async function boxes(page: import("@playwright/test").Page) {
 }
 
 test.describe("about", () => {
-  test("sits between the projects and the services", async ({ page }) => {
+  // The neighbour below is `#process` while the services section is hidden, and
+  // stays below About when it comes back, so this holds either way.
+  test("sits between the projects and the next section", async ({ page }) => {
     await page.goto("/en");
 
     const projects = await page.locator("#projects").boundingBox();
     const about = await page.locator("#about").boundingBox();
-    const services = await page.locator("#services").boundingBox();
+    const next = await page.locator("#process").boundingBox();
 
     expect(about!.y).toBeGreaterThan(projects!.y + projects!.height - 1);
-    expect(services!.y).toBeGreaterThan(about!.y + about!.height - 1);
+    expect(next!.y).toBeGreaterThan(about!.y + about!.height - 1);
   });
 
   test("puts the portrait beside the prose on desktop", async ({ page }) => {

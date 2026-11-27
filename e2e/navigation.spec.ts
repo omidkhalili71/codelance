@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-const sections = ["projects", "services", "process", "contact"];
+// Mirrors nav-data.ts; "services" is commented out there while the section is
+// hidden from the page.
+const sections = ["projects", /* "services", */ "process", "contact"];
 
 test.describe("header navigation", () => {
   test("lists the sections inline on desktop", async ({ page }) => {
@@ -8,7 +10,7 @@ test.describe("header navigation", () => {
     await page.goto("/en");
 
     const nav = page.getByRole("navigation", { name: "Section navigation" });
-    for (const label of ["Projects", "Services", "Process", "Contact"]) {
+    for (const label of ["Projects", /* "Services", */ "Process", "Contact"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
 
@@ -41,13 +43,13 @@ test.describe("header navigation", () => {
     await page.goto("/en");
 
     await page.evaluate(() =>
-      document.getElementById("services")?.scrollIntoView(),
+      document.getElementById("process")?.scrollIntoView(),
     );
 
     await expect
       .poll(() =>
         page
-          .getByRole("link", { name: "Services", exact: true })
+          .getByRole("link", { name: "Process", exact: true })
           .getAttribute("aria-current"),
       )
       .toBe("location");
@@ -158,8 +160,8 @@ test.describe("header navigation", () => {
     ).toBeVisible();
 
     const panel = page.locator("#nav-panel");
-    await expect(panel.getByRole("link", { name: "سرویس‌ها", exact: true })).toBeVisible();
-    await expect(panel.getByRole("link", { name: "Services", exact: true })).toHaveCount(0);
+    await expect(panel.getByRole("link", { name: "پروژه‌ها", exact: true })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Projects", exact: true })).toHaveCount(0);
   });
 
   test("scrolls by hand when motion is reduced", async ({ page }) => {

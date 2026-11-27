@@ -72,10 +72,10 @@ describe("SiteNav", () => {
     renderNav();
 
     act(() => {
-      FakeIntersectionObserver.instances[0]?.enter("services");
+      FakeIntersectionObserver.instances[0]?.enter("process");
     });
 
-    expect(link("Services").getAttribute("aria-current")).toBe("location");
+    expect(link("Process").getAttribute("aria-current")).toBe("location");
     expect(link("Projects").getAttribute("aria-current")).toBeNull();
   });
 

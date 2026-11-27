@@ -5,7 +5,9 @@ import { Contact } from "../components/contact";
 import { Hero } from "../components/hero";
 import { Process } from "../components/process";
 import { Projects } from "../components/projects";
-import { Services } from "../components/services";
+// Hidden on request: the section, its stories and its tests stay in the repo
+// until the services copy is final, then the two lines below come back.
+// import { Services } from "../components/services";
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -16,7 +18,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Hero />
       <Projects />
       <About />
-      <Services />
+      {/* <Services /> */}
       <Process />
       <Contact />
     </>

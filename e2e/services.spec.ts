@@ -34,7 +34,9 @@ function tokenColor(page: import("@playwright/test").Page, expression: string) {
   }, expression);
 }
 
-test.describe("services", () => {
+// The section is commented out of app/[locale]/page.tsx for now, so these
+// specs wait for it instead of failing; drop `.skip` when it comes back.
+test.describe.skip("services", () => {
   test("reflows from one column to four", async ({ page }) => {
     await page.goto("/en");
     await expect(cards(page)).toHaveCount(4);
