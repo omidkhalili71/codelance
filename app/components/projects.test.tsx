@@ -80,12 +80,13 @@ describe("Projects", () => {
     expect(Array.from(tags).map((tag) => tag.textContent)).toEqual(projects[0].tags);
   });
 
-  it("only renders the live and source links a project provides", () => {
+  it("only renders a live link for the projects that have one", () => {
     renderProjects("en");
 
-    const { liveLink, sourceLink } = enMessages.projects;
-    expect(screen.getAllByRole("link", { name: liveLink })).toHaveLength(2);
-    expect(screen.getAllByRole("link", { name: sourceLink })).toHaveLength(2);
+    const { liveLink } = enMessages.projects;
+    expect(screen.getAllByRole("link", { name: liveLink })).toHaveLength(
+      projects.filter((project) => project.live).length,
+    );
 
     const designSystemCard = screen
       .getAllByRole("article")

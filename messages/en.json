@@ -11,6 +11,7 @@
       "open": "Open menu"
     },
     "nav": {
+      "about": "About me",
       "contact": "Contact",
       "process": "Process",
       "projects": "Projects",
@@ -27,7 +28,6 @@
     "title": "Selected projects",
     "subtitle": "A few recent builds. Each one started with a problem worth fixing.",
     "liveLink": "Live",
-    "sourceLink": "Source",
     "moreLink": "Show more projects",
     "lessLink": "Show fewer projects",
     "storefront": {

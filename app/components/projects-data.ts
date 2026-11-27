@@ -11,7 +11,6 @@ export type Project = {
   image: StaticImageData;
   /** Library names stay untranslated; every sentence lives in the messages. */
   slug: ProjectSlug;
-  source?: string;
   live?: string;
   tags: string[];
 };
@@ -23,13 +22,11 @@ export const projects: Project[] = [
     image: storefront,
     tags: ["Next.js", "TypeScript", "Tailwind", "Stripe"],
     live: "https://example.com/storefront",
-    source: "https://example.com/storefront.source",
   },
   {
     slug: "dashboard",
     image: dashboard,
     tags: ["React", "TypeScript", "TanStack Table", "D3"],
-    source: "https://example.com/dashboard.source",
   },
   {
     slug: "booking",

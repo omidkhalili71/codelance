@@ -30,12 +30,7 @@ export function Projects() {
             key={project.slug}
             alt={t(`${project.slug}.alt`)}
             image={project.image}
-            links={[
-              ...(project.live ? [{ href: project.live, label: t("liveLink") }] : []),
-              ...(project.source
-                ? [{ href: project.source, label: t("sourceLink") }]
-                : []),
-            ]}
+            links={project.live ? [{ href: project.live, label: t("liveLink") }] : []}
             summary={t(`${project.slug}.summary`)}
             tags={project.tags}
             title={t(`${project.slug}.title`)}

@@ -38,6 +38,10 @@ test.describe("about", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/en");
 
+    // Hydration narrows the projects grid to a single card, which lifts every
+    // section below it, so the row count is settled before anything is measured.
+    await expect(page.locator("#projects article")).toHaveCount(1);
+
     const { photo, prose } = await boxes(page);
 
     expect(photo.y + photo.height).toBeLessThanOrEqual(prose.y + 1);

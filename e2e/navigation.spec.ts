@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // Mirrors nav-data.ts; "services" is commented out there while the section is
 // hidden from the page.
-const sections = ["projects", /* "services", */ "process", "contact"];
+const sections = ["projects", "about", /* "services", */ "process", "contact"];
 
 test.describe("header navigation", () => {
   test("lists the sections inline on desktop", async ({ page }) => {
@@ -10,7 +10,7 @@ test.describe("header navigation", () => {
     await page.goto("/en");
 
     const nav = page.getByRole("navigation", { name: "Section navigation" });
-    for (const label of ["Projects", /* "Services", */ "Process", "Contact"]) {
+    for (const label of ["Projects", "About me", /* "Services", */ "Process", "Contact"]) {
       await expect(nav.getByRole("link", { name: label, exact: true })).toBeVisible();
     }
 
