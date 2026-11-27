@@ -25,19 +25,41 @@ async function gridMetrics(page: import("@playwright/test").Page) {
 }
 
 test.describe("projects", () => {
-  test("one column on mobile, two on desktop", async ({ page }) => {
+  test("shows one row of four on desktop and one card on mobile", async ({ page }) => {
     await page.goto("/en");
 
-    await page.setViewportSize({ width: 420, height: 900 });
-    await expect(cards(page)).toHaveCount(4);
-    const mobile = await gridMetrics(page);
-    expect(mobile.rows).toBe(4);
-    expect(mobile.widthRatio).toBeGreaterThan(0.95);
-
     await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(cards(page)).toHaveCount(4);
     const desktop = await gridMetrics(page);
-    expect(desktop.rows).toBe(2);
-    expect(desktop.widthRatio).toBeLessThan(0.55);
+    expect(desktop.rows).toBe(1);
+    expect(desktop.widthRatio).toBeLessThan(0.3);
+    await expect(
+      page.getByRole("button", { name: "Show more projects" }),
+    ).toHaveCount(0);
+
+    await page.setViewportSize({ width: 420, height: 900 });
+    await expect(cards(page)).toHaveCount(1);
+    const mobile = await gridMetrics(page);
+    expect(mobile.rows).toBe(1);
+    expect(mobile.widthRatio).toBeGreaterThan(0.95);
+  });
+
+  test("stacks the rest of the projects behind the more button on mobile", async ({
+    page,
+  }) => {
+    await page.goto("/en");
+    await page.setViewportSize({ width: 420, height: 900 });
+
+    const more = page.getByRole("button", { name: "Show more projects" });
+    await more.scrollIntoViewIfNeeded();
+    await more.click();
+
+    await expect(cards(page)).toHaveCount(4);
+    expect((await gridMetrics(page)).rows).toBe(4);
+    await expect(page.getByRole("button", { name: "Show fewer projects" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Show fewer projects" }).click();
+    await expect(cards(page)).toHaveCount(1);
   });
 
   test("the hero call to action scrolls to the section", async ({ page }) => {

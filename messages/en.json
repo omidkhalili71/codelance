@@ -28,6 +28,8 @@
     "subtitle": "A few recent builds. Each one started with a problem worth fixing.",
     "liveLink": "Live",
     "sourceLink": "Source",
+    "moreLink": "Show more projects",
+    "lessLink": "Show fewer projects",
     "storefront": {
       "title": "Rasta Storefront",
       "summary": "A headless rebuild of a slow theme cut mobile LCP to 2.1s and lifted checkout completion by 18%.",

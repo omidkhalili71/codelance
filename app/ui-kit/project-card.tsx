@@ -12,26 +12,26 @@ export type ProjectCardProps = {
 
 export function ProjectCard({ alt, image, links, summary, tags, title }: ProjectCardProps) {
   return (
-    <article className="group overflow-hidden rounded-3xl border border-hairline bg-header-surface transition-[border-color,box-shadow,translate] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-accent hover:shadow-[0_24px_60px_-32px_var(--accent-soft)] focus-within:border-accent">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-hairline bg-header-surface transition-[border-color,box-shadow,translate] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-accent hover:shadow-[0_24px_60px_-32px_var(--accent-soft)] focus-within:border-accent">
       <div className="relative aspect-3/2 w-full overflow-hidden border-b border-hairline">
         <Image
           src={image}
           alt={alt}
           fill
-          sizes="(min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
           className="object-cover transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
         />
       </div>
 
-      <div className="flex flex-col gap-3 p-5">
-        <h3 className="text-lg font-bold text-headline">{title}</h3>
-        <p className="text-sm leading-6 text-muted">{summary}</p>
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <h3 className="text-base font-bold text-headline">{title}</h3>
+        <p className="grow text-sm leading-6 text-muted line-clamp-3">{summary}</p>
 
-        <ul className="flex flex-wrap gap-2 pt-1">
+        <ul className="flex flex-wrap gap-1.5 pt-1">
           {tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-accent-soft px-3 py-1 text-xs text-accent-strong"
+              className="rounded-full border border-accent-soft px-2 py-0.5 text-xs text-accent-strong"
             >
               {tag}
             </li>
@@ -39,7 +39,7 @@ export function ProjectCard({ alt, image, links, summary, tags, title }: Project
         </ul>
 
         {links.length > 0 ? (
-          <div className="flex flex-wrap gap-5 pt-2 text-sm font-semibold">
+          <div className="flex flex-wrap gap-4 pt-2 text-sm font-semibold">
             {links.map((link) => (
               <a
                 key={link.href}

@@ -1,19 +1,29 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
 
 import enMessages from "../../messages/en.json";
 import faMessages from "../../messages/fa.json";
+import { stubMatchMedia } from "./match-media-stub";
 import { projects } from "./projects-data";
 import { Projects } from "./projects";
 
-function renderProjects(locale: "en" | "fa") {
+/**
+ * The stub answers every media query with the same value, so `true` is the
+ * four-across row and `false` is the single-column phone.
+ */
+function renderProjects(locale: "en" | "fa", wide = true) {
+  stubMatchMedia(wide);
   const messages = locale === "en" ? enMessages : faMessages;
   return render(
     <NextIntlClientProvider locale={locale} messages={messages}>
       <Projects />
     </NextIntlClientProvider>,
   );
+}
+
+function cardTitles() {
+  return screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
 }
 
 describe("Projects", () => {
@@ -31,6 +41,28 @@ describe("Projects", () => {
       expect(screen.getByText(copy.summary)).toBeTruthy();
       expect(screen.getByAltText(copy.alt)).toBeTruthy();
     }
+  });
+
+  it("keeps the row that fits the screen and offers no more button", () => {
+    renderProjects("en");
+
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("collapses to one card on a phone and reveals the rest on tap", () => {
+    renderProjects("en", false);
+
+    const more = screen.getByRole("button", { name: enMessages.projects.moreLink });
+    expect(cardTitles()).toEqual([enMessages.projects[projects[0].slug].title]);
+    expect(more.getAttribute("aria-expanded")).toBe("false");
+
+    fireEvent.click(more);
+    expect(screen.getAllByRole("article")).toHaveLength(projects.length);
+    expect(more.textContent).toBe(enMessages.projects.lessLink);
+    expect(more.getAttribute("aria-expanded")).toBe("true");
+
+    fireEvent.click(more);
+    expect(screen.getAllByRole("article")).toHaveLength(1);
   });
 
   it("exposes the section as the #projects anchor target", () => {
@@ -67,9 +99,9 @@ describe("Projects", () => {
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe(
       faMessages.projects.title,
     );
-    expect(
-      screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent),
-    ).toEqual(projects.map((project) => faMessages.projects[project.slug].title));
+    expect(cardTitles()).toEqual(
+      projects.map((project) => faMessages.projects[project.slug].title),
+    );
     expect(screen.getAllByRole("link", { name: faMessages.projects.liveLink })).toHaveLength(2);
   });
 });
